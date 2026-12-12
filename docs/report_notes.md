@@ -134,3 +134,40 @@ CSP reliably establishes feasibility, while GA can improve
 solution quality. A hybrid approach will combine these
 strengths by using feasible CSP assignments to initialize
 the optimization process..
+## Timetable Scheduling Interface
+
+The application uses Streamlit to provide an interactive
+browser-based scheduling dashboard named SchedAI.
+
+### Features
+
+- Custom dataset creation and editing.
+- JSON, Excel and CSV bundle importing.
+- Downloadable dataset templates.
+- Dataset validation and activation.
+- Eight scheduling algorithm configurations.
+- Configurable soft constraint weights.
+- Weekly timetable visualization.
+- Student group, instructor and classroom filtering.
+- Hard constraint validation.
+- Soft penalty breakdown.
+- Benchmark visualization and convergence analysis.
+- CSV and JSON timetable exports.
+
+### Verification
+
+All 193 automated tests passed.
+
+Custom dataset scheduling and configurable penalty
+calculations were verified through the browser interface.
+
+### Limitations
+
+- Imported datasets must follow the supported schema.
+- Teaching periods currently use fixed hourly labels.
+- Dataset input limits are 500 sessions and 100 rooms.
+- These limits do not guarantee solver scalability.
+- Active datasets are retained in browser session state.
+- CSP evaluates soft preferences without optimizing them.
+- GA performs soft constraint optimization.
+- A valid timetable is not necessarily an optimal timetable.

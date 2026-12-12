@@ -1,3 +1,4 @@
+from ttsched.preferences import normalize_weights
 import random
 import time
 from collections import defaultdict
@@ -65,29 +66,25 @@ def _build_domains(inst):
     return domains, unary_costs
 
 
-def _hard_weight(inst):
+def _hard_weight(inst, weights=None):
+
+    weights = normalize_weights(weights)
 
     n = len(inst.sessions)
+
     slots = len(inst.slots)
 
-    section_memberships = sum(
+    memberships = sum(
         len(session.sections)
         for session in inst.sessions
     )
 
     upper_bound = (
-        section_memberships
-        * slots
-        * DEFAULT_WEIGHTS["student_gaps"]
-
-        + n * slots
-        * DEFAULT_WEIGHTS["instructor_gaps"]
-
-        + n * DEFAULT_WEIGHTS["early_classes"]
-
-        + n * DEFAULT_WEIGHTS["late_classes"]
-
-        + n * DEFAULT_WEIGHTS["course_distribution"]
+        memberships * slots * weights["student_gaps"]
+        + n * slots * weights["instructor_gaps"]
+        + n * weights["early_classes"]
+        + n * weights["late_classes"]
+        + n * weights["course_distribution"]
     )
 
     return upper_bound + 1.0
@@ -168,7 +165,9 @@ def run_ga(
     mutation_rate=0.05,
     seed=42,
     time_limit=None
-):
+, weights=None):
+
+    weights = normalize_weights(weights)
 
     if pop_size < 2:
         raise ValueError(
@@ -207,7 +206,7 @@ def run_ga(
 
     domains, unary_costs = _build_domains(inst)
 
-    hard_weight = _hard_weight(inst)
+    hard_weight = _hard_weight(inst, weights=weights)
 
     tournament_size = min(
         GA_DEFAULTS["tournament_size"],
@@ -265,7 +264,7 @@ def run_ga(
 
         soft, _ = soft_penalty(
             inst, assignment
-        )
+        , weights=weights)
 
         fitness = (
             hard * hard_weight + soft
@@ -439,7 +438,7 @@ def run_ga(
 
     soft, breakdown = soft_penalty(
         inst, assignment
-    )
+    , weights=weights)
 
     if hard != best_score[1]:
 
