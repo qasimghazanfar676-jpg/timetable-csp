@@ -6,6 +6,7 @@ from ttsched.csp_solver import solve
 
 
 def make_small_instance():
+
     return Instance(
         name="Small synthetic instance",
         days=2,
@@ -33,6 +34,7 @@ def make_small_instance():
 
 
 def test_baseline_solvable():
+
     inst = make_small_instance()
 
     assignment, stats = solve(inst)
@@ -44,6 +46,7 @@ def test_baseline_solvable():
 
 
 def test_baseline_impossible():
+
     inst = Instance(
         name="Impossible synthetic instance",
         days=1,
@@ -72,6 +75,7 @@ def test_baseline_impossible():
 
 
 def test_baseline_timeout():
+
     inst = make_small_instance()
 
     assignment, stats = solve(
@@ -83,6 +87,7 @@ def test_baseline_timeout():
 
 
 def test_baseline_determinism():
+
     inst = make_small_instance()
 
     first, first_stats = solve(inst)
@@ -96,10 +101,12 @@ def test_baseline_determinism():
         "max_depth",
         "peak_domain_entries"
     ]:
+
         assert first_stats[key] == second_stats[key]
 
 
 def test_baseline_statistics():
+
     inst = make_small_instance()
 
     assignment, stats = solve(inst)
@@ -121,6 +128,7 @@ def test_baseline_statistics():
 
 
 def test_empty_instance():
+
     inst = Instance(
         name="Empty synthetic instance",
         synthetic=True
@@ -132,17 +140,17 @@ def test_empty_instance():
     assert stats["status"] == "solved"
 
 
-def test_unimplemented_heuristics():
+def test_invalid_ac3_mode():
+
     inst = make_small_instance()
 
-    with pytest.raises(NotImplementedError):
-        solve(inst, ac3="pre")
+    with pytest.raises(ValueError):
 
-    with pytest.raises(NotImplementedError):
-        solve(inst, ac3="mac")
+        solve(inst, ac3="invalid")
 
 
 def test_baseline_30_sessions():
+
     inst = Instance(
         name="Temporary synthetic 30",
         days=5,
@@ -176,7 +184,10 @@ def test_baseline_30_sessions():
     }
 
     if stats["status"] == "solved":
+
         assert len(assignment) == 30
         assert hard_violations(inst, assignment) == []
+
     else:
+
         assert assignment is None
