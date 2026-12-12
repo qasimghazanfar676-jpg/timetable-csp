@@ -1,0 +1,21 @@
+method,instance,n_sessions,synthetic,seed,status,time_s,nodes,backtracks,max_depth,peak_domain_entries,hard_violations,soft_penalty,success
+baseline,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,solved,0.028157399996416643,2287,0,41,385,0,,True
+mrv,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,timeout,3.0000648999994155,22,0,22,5775,,,False
+mrv+degree,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,timeout,3.000046900000598,24,0,24,5775,,,False
+mrv+degree+lcv,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,timeout,3.000051600000006,17,0,17,5775,,,False
+mrv+degree+lcv+fc,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,solved,0.17288410000037402,41,0,41,9598,0,,True
+baseline,Synthetic-30-seed-42,30,True,42,solved,0.008598300002631731,465,0,30,70,0,,True
+mrv,Synthetic-30-seed-42,30,True,42,solved,0.47256519999791635,30,0,30,2170,0,,True
+mrv+degree,Synthetic-30-seed-42,30,True,42,solved,0.5438199999989592,30,0,30,2170,0,,True
+mrv+degree+lcv,Synthetic-30-seed-42,30,True,42,solved,1.195441000003484,30,0,30,2170,0,,True
+mrv+degree+lcv+fc,Synthetic-30-seed-42,30,True,42,solved,0.024653799999214243,30,0,30,3680,0,,True
+baseline,Synthetic-60-seed-42,60,True,42,solved,0.05597280000074534,1831,0,60,105,0,,True
+mrv,Synthetic-60-seed-42,60,True,42,timeout,3.000092300004326,31,0,31,6405,,,False
+mrv+degree,Synthetic-60-seed-42,60,True,42,timeout,3.00009449999925,31,0,31,6405,,,False
+mrv+degree+lcv,Synthetic-60-seed-42,60,True,42,timeout,3.0000373000002583,14,0,14,6405,,,False
+mrv+degree+lcv+fc,Synthetic-60-seed-42,60,True,42,solved,0.10303269999712938,60,0,60,10462,0,,True
+baseline,Synthetic-100-seed-42,100,True,42,solved,0.25729020000289893,5062,0,100,175,0,,True
+mrv,Synthetic-100-seed-42,100,True,42,timeout,3.0000569999974687,11,0,11,17675,,,False
+mrv+degree,Synthetic-100-seed-42,100,True,42,timeout,3.0000741999974707,11,0,11,17675,,,False
+mrv+degree+lcv,Synthetic-100-seed-42,100,True,42,timeout,3.0001053999949363,2,0,2,17675,,,False
+mrv+degree+lcv+fc,Synthetic-100-seed-42,100,True,42,solved,0.37713950000033947,100,0,100,28848,0,,True

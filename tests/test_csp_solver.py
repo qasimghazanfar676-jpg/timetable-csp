@@ -136,10 +136,10 @@ def test_unimplemented_heuristics():
     inst = make_small_instance()
 
     with pytest.raises(NotImplementedError):
-        solve(inst, fc=True)
+        solve(inst, ac3="pre")
 
     with pytest.raises(NotImplementedError):
-        solve(inst, ac3="pre")
+        solve(inst, ac3="mac")
 
 
 def test_baseline_30_sessions():

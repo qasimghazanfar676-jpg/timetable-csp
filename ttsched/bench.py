@@ -33,6 +33,7 @@ METHODS = {
 
 
 ABLATION_METHODS = {
+
     "baseline": {},
 
     "mrv": {
@@ -48,8 +49,16 @@ ABLATION_METHODS = {
         "mrv": True,
         "degree": True,
         "lcv": True
+    },
+
+    "mrv+degree+lcv+fc": {
+        "mrv": True,
+        "degree": True,
+        "lcv": True,
+        "fc": True
     }
 }
+
 
 def run_benchmark(
     instances,
@@ -57,6 +66,7 @@ def run_benchmark(
     seeds=(42,),
     time_limit=5.0
 ):
+
     if methods is None:
         methods = METHODS
 
@@ -79,6 +89,7 @@ def run_benchmark(
                 success = False
 
                 if assignment is not None:
+
                     violations = len(
                         hard_violations(inst, assignment)
                     )
@@ -113,17 +124,27 @@ def run_benchmark(
     return rows
 
 
-def save_results(rows, path="results/results.csv"):
+def save_results(
+    rows,
+    path="results/results.csv"
+):
 
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     with path.open(
-        "w", newline="", encoding="utf-8"
+        "w",
+        newline="",
+        encoding="utf-8"
     ) as file:
 
         writer = csv.DictWriter(
-            file, fieldnames=RESULT_COLUMNS
+            file,
+            fieldnames=RESULT_COLUMNS
         )
 
         writer.writeheader()
@@ -135,10 +156,10 @@ def save_results(rows, path="results/results.csv"):
 def print_results(rows):
 
     print("\nBENCHMARK RESULTS")
-    print("=" * 105)
+    print("=" * 115)
 
     print(
-        f"{'Method':<12}"
+        f"{'Method':<24}"
         f"{'Instance':<35}"
         f"{'Status':<15}"
         f"{'Time (s)':>12}"
@@ -146,12 +167,12 @@ def print_results(rows):
         f"{'Backtracks':>12}"
     )
 
-    print("-" * 105)
+    print("-" * 115)
 
     for row in rows:
 
         print(
-            f"{row['method']:<12}"
+            f"{row['method']:<24}"
             f"{row['instance']:<35}"
             f"{row['status']:<15}"
             f"{row['time_s']:>12.6f}"
@@ -159,7 +180,7 @@ def print_results(rows):
             f"{row['backtracks']:>12}"
         )
 
-    print("=" * 105)
+    print("=" * 115)
 
 
 def print_summary(rows):
@@ -180,8 +201,13 @@ def print_summary(rows):
 
     for (method, instance), group in grouped.items():
 
-        times = [r["time_s"] for r in group]
-        nodes = [r["nodes"] for r in group]
+        times = [
+            r["time_s"] for r in group
+        ]
+
+        nodes = [
+            r["nodes"] for r in group
+        ]
 
         success_rate = (
             sum(r["success"] for r in group)
@@ -189,9 +215,11 @@ def print_summary(rows):
         ) * 100
 
         mean_time = statistics.mean(times)
+
         std_time = statistics.pstdev(times)
 
         mean_nodes = statistics.mean(nodes)
+
         std_nodes = statistics.pstdev(nodes)
 
         print(f"\n{method} | {instance}")
@@ -212,7 +240,11 @@ def build_instances(
         load_instance("data/real_instance.json")
     ]
 
-    sizes = [30] if quick else [30, 60, 100]
+    sizes = (
+        [30]
+        if quick
+        else [30, 60, 100]
+    )
 
     for size in sizes:
 
@@ -263,8 +295,14 @@ def main():
     )
 
     parser.add_argument(
+        "--ablation",
+        action="store_true",
+        help="Compare all implemented CSP configurations"
+    )
+
+    parser.add_argument(
         "--output",
-        default="results/results.csv",
+        default=None,
         help="Output CSV file"
     )
 
@@ -273,20 +311,39 @@ def main():
     time_limit = args.time_limit
 
     if time_limit is None:
-        time_limit = 2.0 if args.quick else 5.0
+
+        time_limit = (
+            2.0 if args.quick else 5.0
+        )
 
     if time_limit < 0:
-        parser.error("Time limit cannot be negative.")
+        parser.error(
+            "Time limit cannot be negative."
+        )
 
     instances = build_instances(
         quick=args.quick,
         include_impossible=args.include_impossible
     )
 
-    seeds = (42,) if args.quick else (42, 43, 44)
+    if args.ablation:
+
+        methods = ABLATION_METHODS
+        seeds = (42,)
+
+    else:
+
+        methods = METHODS
+
+        seeds = (
+            (42,)
+            if args.quick
+            else (42, 43, 44)
+        )
 
     rows = run_benchmark(
         instances,
+        methods=methods,
         seeds=seeds,
         time_limit=time_limit
     )
@@ -294,9 +351,25 @@ def main():
     print_results(rows)
     print_summary(rows)
 
-    path = save_results(rows, args.output)
+    output = args.output
 
-    print(f"\nResults saved to: {path}")
+    if output is None:
+
+        output = (
+            "results/t08_ablation.csv"
+            if args.ablation
+            else "results/quick_results.csv"
+            if args.quick
+            else "results/results.csv"
+        )
+
+    path = save_results(
+        rows,
+        output
+    )
+
+    print(f"\nTotal benchmark runs: {len(rows)}")
+    print(f"Results saved to: {path}")
 
 
 if __name__ == "__main__":
