@@ -6,3 +6,4 @@ during the development of the CS272 semester project.
 | Task | AI Assistance | Student Implementation and Verification |
 |---|---|---|
 | T1 | Provided environment setup commands, project structure, dependency guidance and documentation templates. | Executed setup commands, configured VS Code, installed dependencies and created the project structure. |
+| T2 | Provided data model implementation, JSON serialization, real timetable extraction, dataset modelling decisions, schema documentation and automated tests. | Implemented the files in VS Code, approved the modelling approach, verified dataset loading and executed all five tests successfully. |
