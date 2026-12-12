@@ -171,3 +171,56 @@ calculations were verified through the browser interface.
 - CSP evaluates soft preferences without optimizing them.
 - GA performs soft constraint optimization.
 - A valid timetable is not necessarily an optimal timetable.
+## Hybrid CSP-GA Optimization
+
+The hybrid algorithm uses CSP to establish a feasible
+initial timetable, followed by evolutionary optimization
+with feasibility-preserving crossover and mutation.
+
+### Experimental Configuration
+
+- Population size: 40
+- Maximum generations: 200
+- Crossover probability: 0.9
+- Mutation probability: 0.05
+- Nominal total time budget: 3 seconds
+- Maximum CSP budget fraction: 0.7
+- Seeds: 42, 43, 44, 45, 46
+- Total experiments: 30
+
+### Results
+
+| Dataset | Success Rate | Initial Penalty | Final Mean Penalty | Improvement |
+|---|---:|---:|---:|---:|
+| Real SEECS (41) | 100% | 109 | 0.4 | 99.63% |
+| Synthetic 30 | 100% | 37 | 0.6 | 98.38% |
+| Synthetic 60 | 100% | 105 | 21.2 | 79.81% |
+| Synthetic 100 | 100% | 196 | 109 | 44.39% |
+| Synthetic 150 | 100% | 305 | 255 | 16.39% |
+| Impossible 30 | 0% | N/A | N/A | N/A |
+
+### Key Findings
+
+- All 25 feasible experimental runs succeeded.
+- Hybrid optimization retained zero hard violations.
+- Hybrid achieved 100% success on the 100-session
+  and 150-session datasets, where standalone GA failed.
+- The real SEECS mean penalty decreased from the
+  original reference of 27 to 0.4.
+- This represents a 98.52% reduction under the
+  defined soft constraint scoring function.
+- Hybrid achieved a 96.30% lower mean penalty
+  than standalone GA on the real dataset.
+- Optimization effectiveness decreased as dataset
+  size increased under the fixed time budget.
+
+### Limitations
+
+- Feasibility depends on the initial CSP phase succeeding.
+- Feasibility-preserving moves can lead to local optima.
+- Global optimality is not guaranteed in general.
+- Time limits remain cooperative.
+- Historical CSP and GA measurements were collected
+  in separate experimental runs.
+- Improvements apply only to the modelled constraints
+  and selected soft constraint weights.
