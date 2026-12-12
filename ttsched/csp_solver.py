@@ -1,6 +1,6 @@
 import sys
 import time
-from collections import Counter
+from collections import Counter, deque
 
 from ttsched.constraints import (
     is_consistent,
@@ -111,10 +111,9 @@ def _search(
             for session in unassigned:
 
                 domain = legal_values(session)
-
                 domains[session.id] = domain
-                domain_entries += len(domain)
 
+                domain_entries += len(domain)
                 record_peak(domain_entries)
 
         if mrv:
@@ -246,7 +245,6 @@ def _search(
             return found_solution
 
         finally:
-
             active_entries -= stored_entries
 
     original_limit = sys.getrecursionlimit()
@@ -285,6 +283,7 @@ def _search_fc(
     mrv=False,
     degree=False,
     lcv=False,
+    ac3="off",
     time_limit=None,
     count_all=False
 ):
@@ -293,7 +292,13 @@ def _search_fc(
     assignment = {}
     solution = None
     solution_count = 0
+
     sessions = inst.sessions
+
+    session_map = {
+        session.id: session
+        for session in sessions
+    }
 
     stats = {
         "status": "no_solution",
@@ -303,6 +308,14 @@ def _search_fc(
         "max_depth": 0,
         "peak_domain_entries": 0
     }
+
+    if ac3 != "off":
+        stats.update({
+            "arcs_checked": 0,
+            "arcs_revised": 0,
+            "values_pruned_ac3": 0,
+            "preprocessing_failed": False
+        })
 
     domains = {
         session.id: set()
@@ -372,11 +385,9 @@ def _search_fc(
                             domains[session.id].add(value)
 
                             stored_entries += 1
-
                             record_peak()
 
     def remaining_degree(session):
-
         return sum(
             other_id not in assignment
             for other_id in neighbours[session.id]
@@ -467,6 +478,22 @@ def _search_fc(
 
         return values
 
+    def remove_value(session_id, value):
+
+        domains[session_id].remove(value)
+
+        trail.append(
+            (session_id, value)
+        )
+
+    def restore(marker):
+
+        while len(trail) > marker:
+
+            session_id, value = trail.pop()
+
+            domains[session_id].add(value)
+
     def forward_check(session, value):
 
         day, start, room = value
@@ -511,10 +538,8 @@ def _search_fc(
                     shared_resource or room == other_room
                 ):
 
-                    domain.remove(candidate)
-
-                    trail.append(
-                        (other.id, candidate)
+                    remove_value(
+                        other.id, candidate
                     )
 
             del candidates
@@ -524,13 +549,147 @@ def _search_fc(
 
         return True
 
-    def restore(marker):
+    def revise(first_id, second_id):
 
-        while len(trail) > marker:
+        # Remove values of the first variable that
+        # have no supporting value in the second.
 
-            session_id, value = trail.pop()
+        stats["arcs_checked"] += 1
 
-            domains[session_id].add(value)
+        first = session_map[first_id]
+        second = session_map[second_id]
+
+        first_domain = domains[first_id]
+        second_domain = domains[second_id]
+
+        # Summarize the second domain by day and
+        # earliest/latest possible starting period.
+
+        bounds = {}
+
+        for day, start, room in second_domain:
+
+            check_timeout()
+
+            if day not in bounds:
+
+                bounds[day] = (start, start)
+
+            else:
+
+                earliest, latest = bounds[day]
+
+                bounds[day] = (
+                    min(earliest, start),
+                    max(latest, start)
+                )
+
+            # A different day always provides support.
+            if len(bounds) > 1:
+                return False
+
+        revised = False
+
+        candidates = tuple(first_domain)
+
+        record_peak(len(candidates))
+
+        for value in candidates:
+
+            check_timeout()
+
+            day, start, room = value
+
+            supported = False
+
+            if bounds:
+
+                other_day = next(iter(bounds))
+
+                earliest, latest = bounds[other_day]
+
+                supported = (
+                    day != other_day
+                    or start + first.duration <= latest
+                    or earliest + second.duration <= start
+                )
+
+            if not supported:
+
+                remove_value(first_id, value)
+
+                stats["values_pruned_ac3"] += 1
+
+                revised = True
+
+        if revised:
+            stats["arcs_revised"] += 1
+
+        return revised
+
+    def enforce_ac3():
+
+        check_timeout()
+
+        unassigned = {
+            session.id
+            for session in sessions
+            if session.id not in assignment
+        }
+
+        if any(
+            not domains[sid]
+            for sid in unassigned
+        ):
+            return False
+
+        arcs = [
+            (first_id, second_id)
+            for first_id in sorted(unassigned)
+            for second_id in sorted(
+                neighbours[first_id]
+            )
+            if second_id in unassigned
+        ]
+
+        queue = deque(arcs)
+        queued = set(arcs)
+
+        while queue:
+
+            check_timeout()
+
+            first_id, second_id = queue.popleft()
+
+            queued.remove(
+                (first_id, second_id)
+            )
+
+            if revise(first_id, second_id):
+
+                if not domains[first_id]:
+                    return False
+
+                # Reconsider arcs affected by pruning.
+
+                for other_id in sorted(
+                    neighbours[first_id]
+                ):
+
+                    if (
+                        other_id == second_id
+                        or other_id not in unassigned
+                    ):
+                        continue
+
+                    arc = (other_id, first_id)
+
+                    if arc not in queued:
+
+                        queue.append(arc)
+                        queued.add(arc)
+
+        return True
 
     def backtrack():
 
@@ -582,7 +741,15 @@ def _search_fc(
 
                 try:
 
-                    if forward_check(session, value):
+                    consistent = forward_check(
+                        session, value
+                    )
+
+                    if consistent and ac3 == "mac":
+
+                        consistent = enforce_ac3()
+
+                    if consistent:
 
                         found = backtrack()
 
@@ -624,11 +791,20 @@ def _search_fc(
 
         initialize_domains()
 
-        if any(
+        consistent = not any(
             not domain for domain in domains.values()
-        ):
+        )
+
+        if consistent and ac3 in {"pre", "mac"}:
+
+            consistent = enforce_ac3()
+
+        if not consistent:
 
             stats["status"] = "no_solution"
+
+            if ac3 != "off":
+                stats["preprocessing_failed"] = True
 
         else:
 
@@ -665,20 +841,32 @@ def solve(
     seed=None
 ):
 
-    if ac3 != "off":
-        raise NotImplementedError(
-            "AC-3 will be implemented in T9."
+    if ac3 not in {"off", "pre", "mac"}:
+
+        raise ValueError(
+            "AC-3 must be off, pre or mac."
         )
 
-    search = _search_fc if fc else _search
+    if fc or ac3 != "off":
 
-    assignment, stats, _ = search(
-        inst,
-        mrv=mrv,
-        degree=degree,
-        lcv=lcv,
-        time_limit=time_limit
-    )
+        assignment, stats, _ = _search_fc(
+            inst,
+            mrv=mrv,
+            degree=degree,
+            lcv=lcv,
+            ac3=ac3,
+            time_limit=time_limit
+        )
+
+    else:
+
+        assignment, stats, _ = _search(
+            inst,
+            mrv=mrv,
+            degree=degree,
+            lcv=lcv,
+            time_limit=time_limit
+        )
 
     return assignment, stats
 
@@ -688,17 +876,35 @@ def count_solutions(
     mrv=False,
     degree=False,
     lcv=False,
-    fc=False
+    fc=False,
+    ac3="off"
 ):
 
-    search = _search_fc if fc else _search
+    if ac3 not in {"off", "pre", "mac"}:
 
-    _, _, count = search(
-        inst,
-        mrv=mrv,
-        degree=degree,
-        lcv=lcv,
-        count_all=True
-    )
+        raise ValueError(
+            "AC-3 must be off, pre or mac."
+        )
+
+    if fc or ac3 != "off":
+
+        _, _, count = _search_fc(
+            inst,
+            mrv=mrv,
+            degree=degree,
+            lcv=lcv,
+            ac3=ac3,
+            count_all=True
+        )
+
+    else:
+
+        _, _, count = _search(
+            inst,
+            mrv=mrv,
+            degree=degree,
+            lcv=lcv,
+            count_all=True
+        )
 
     return count

@@ -60,6 +60,25 @@ ABLATION_METHODS = {
 }
 
 
+
+ABLATION_METHODS.update({
+    "mrv+degree+lcv+fc+pre": {
+        "mrv": True,
+        "degree": True,
+        "lcv": True,
+        "fc": True,
+        "ac3": "pre"
+    },
+    "mrv+degree+lcv+fc+mac": {
+        "mrv": True,
+        "degree": True,
+        "lcv": True,
+        "fc": True,
+        "ac3": "mac"
+    }
+})
+
+
 def run_benchmark(
     instances,
     methods=None,
@@ -121,6 +140,17 @@ def run_benchmark(
 
                 rows.append(row)
 
+                if options.get("ac3", "off") != "off":
+                    print(
+                        f"AC-3 | {inst.name} | "
+                        f"{options['ac3']} | "
+                        f"Arcs checked: {stats['arcs_checked']} | "
+                        f"Arcs revised: {stats['arcs_revised']} | "
+                        f"Values pruned: {stats['values_pruned_ac3']} | "
+                        f"Preprocessing failed: {stats['preprocessing_failed']}"
+                    )
+
+
     return rows
 
 
@@ -159,8 +189,8 @@ def print_results(rows):
     print("=" * 115)
 
     print(
-        f"{'Method':<24}"
-        f"{'Instance':<35}"
+        f"{'Method':<28}"
+        f"{'Instance':<39}"
         f"{'Status':<15}"
         f"{'Time (s)':>12}"
         f"{'Nodes':>12}"
@@ -172,8 +202,8 @@ def print_results(rows):
     for row in rows:
 
         print(
-            f"{row['method']:<24}"
-            f"{row['instance']:<35}"
+            f"{row['method']:<28}"
+            f"{row['instance']:<39}"
             f"{row['status']:<15}"
             f"{row['time_s']:>12.6f}"
             f"{row['nodes']:>12}"
@@ -356,7 +386,7 @@ def main():
     if output is None:
 
         output = (
-            "results/t08_ablation.csv"
+            "results/t09_ablation.csv"
             if args.ablation
             else "results/quick_results.csv"
             if args.quick

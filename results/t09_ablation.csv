@@ -1,0 +1,36 @@
+method,instance,n_sessions,synthetic,seed,status,time_s,nodes,backtracks,max_depth,peak_domain_entries,hard_violations,soft_penalty,success
+baseline,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,solved,0.029879699999582954,2287,0,41,385,0,,True
+mrv,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,timeout,3.000068299996201,21,0,21,5775,,,False
+mrv+degree,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,timeout,3.0000711000029696,21,0,21,5775,,,False
+mrv+degree+lcv,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,timeout,3.0000427999984822,16,0,16,5775,,,False
+mrv+degree+lcv+fc,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,solved,0.11802919999900041,41,0,41,9598,0,,True
+mrv+degree+lcv+fc+pre,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,solved,0.11976439999853028,41,0,41,9598,0,,True
+mrv+degree+lcv+fc+mac,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,solved,0.11637139999947976,41,0,41,9598,0,,True
+baseline,Synthetic-30-seed-42,30,True,42,solved,0.008744999999180436,465,0,30,70,0,,True
+mrv,Synthetic-30-seed-42,30,True,42,solved,0.5359641000031843,30,0,30,2170,0,,True
+mrv+degree,Synthetic-30-seed-42,30,True,42,solved,0.5192879999958677,30,0,30,2170,0,,True
+mrv+degree+lcv,Synthetic-30-seed-42,30,True,42,solved,1.3518311999941943,30,0,30,2170,0,,True
+mrv+degree+lcv+fc,Synthetic-30-seed-42,30,True,42,solved,0.028093300003092736,30,0,30,3680,0,,True
+mrv+degree+lcv+fc+pre,Synthetic-30-seed-42,30,True,42,solved,0.028893099995912053,30,0,30,3680,0,,True
+mrv+degree+lcv+fc+mac,Synthetic-30-seed-42,30,True,42,solved,0.036962900005164556,30,0,30,3680,0,,True
+baseline,Synthetic-60-seed-42,60,True,42,solved,0.057543100003385916,1831,0,60,105,0,,True
+mrv,Synthetic-60-seed-42,60,True,42,timeout,3.0020610999999917,30,0,30,6405,,,False
+mrv+degree,Synthetic-60-seed-42,60,True,42,timeout,3.0000777000022936,32,0,32,6405,,,False
+mrv+degree+lcv,Synthetic-60-seed-42,60,True,42,timeout,3.0000841000000946,14,0,14,6405,,,False
+mrv+degree+lcv+fc,Synthetic-60-seed-42,60,True,42,solved,0.17353530000400497,60,0,60,10462,0,,True
+mrv+degree+lcv+fc+pre,Synthetic-60-seed-42,60,True,42,solved,0.13939460000256076,60,0,60,10462,0,,True
+mrv+degree+lcv+fc+mac,Synthetic-60-seed-42,60,True,42,solved,0.13985949999914737,60,0,60,10462,0,,True
+baseline,Synthetic-100-seed-42,100,True,42,solved,0.23117050000291783,5062,0,100,175,0,,True
+mrv,Synthetic-100-seed-42,100,True,42,timeout,3.000314299999445,11,0,11,17675,,,False
+mrv+degree,Synthetic-100-seed-42,100,True,42,timeout,3.000181399998837,11,0,11,17675,,,False
+mrv+degree+lcv,Synthetic-100-seed-42,100,True,42,timeout,3.000052899995353,3,0,3,17675,,,False
+mrv+degree+lcv+fc,Synthetic-100-seed-42,100,True,42,solved,0.3848385999954189,100,0,100,28848,0,,True
+mrv+degree+lcv+fc+pre,Synthetic-100-seed-42,100,True,42,solved,0.3839633999959915,100,0,100,28848,0,,True
+mrv+degree+lcv+fc+mac,Synthetic-100-seed-42,100,True,42,solved,0.49763280000479426,100,0,100,28848,0,,True
+baseline,Synthetic-30-seed-42-impossible,30,True,42,timeout,3.00002890000178,145742,2070,29,70,,,False
+mrv,Synthetic-30-seed-42-impossible,30,True,42,timeout,3.0000809999983176,1269,1241,29,1810,,,False
+mrv+degree,Synthetic-30-seed-42-impossible,30,True,42,timeout,3.000101199999335,1355,1327,29,1810,,,False
+mrv+degree+lcv,Synthetic-30-seed-42-impossible,30,True,42,timeout,3.000051100003475,860,831,29,1810,,,False
+mrv+degree+lcv+fc,Synthetic-30-seed-42-impossible,30,True,42,timeout,3.000316899997415,120498,120470,29,2612,,,False
+mrv+degree+lcv+fc+pre,Synthetic-30-seed-42-impossible,30,True,42,timeout,3.0004613999990397,111855,111827,29,2612,,,False
+mrv+degree+lcv+fc+mac,Synthetic-30-seed-42-impossible,30,True,42,timeout,3.0003330999970785,54840,54813,28,2612,,,False

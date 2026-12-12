@@ -13,3 +13,19 @@ Source: `[Fall 2026] [UG Time Table w.e.f 07 Sep 2026].xlsx`, worksheet `2K23-EE
 - `Control Systems Lab-UG Block` and `Control System Lab-UG Block` are normalized to the latter as an assumed spelling variant of one room. Room type is inferred from the scheduled use (lecture or lab).
 - Room capacities and student enrollment sizes are unknown and stored as null. Instructor unavailability is not supplied; the empty mapping indicates no recorded unavailable periods, not confirmed universal availability.
 - This is a partial real-world instance, not a complete university-wide resource or student conflict model. Zero modelled conflicts do not establish that all actual scheduling requirements are satisfied.
+## AC-3 Constraint Propagation
+
+- Node consistency is applied before arc consistency.
+- AC-3 processes arcs between sessions sharing an instructor
+  or student group.
+- General room conflicts are enforced through Forward Checking,
+  not through all-pairs AC-3 propagation.
+- Preprocessing mode enforces arc consistency before search.
+- MAC mode additionally enforces arc consistency during search.
+- Both AC-3 modes use maintained domains and Forward Checking.
+- Arc consistency does not guarantee that a complete solution
+  exists for a general constraint satisfaction problem.
+- AC-3 introduces additional computational overhead and may
+  not improve execution time on easy instances.
+- Peak domain entries measure logical domain storage, not
+  total physical memory consumption.

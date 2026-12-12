@@ -13,3 +13,4 @@ during the development of the CS272 semester project.
 | T6 | Provided automated benchmarking harness, CSV generation, statistical summaries, timeout reporting and benchmark tests. | Implemented the harness, executed benchmarks and verified deterministic node counts and timeout reporting. |
 | T7 | Provided MRV, Degree Heuristic, LCV, solution counting, ablation benchmarking and automated tests. | Implemented the heuristics, verified all 66 tests and evaluated 16 benchmark runs. |
 | T8 | Provided Forward Checking, incremental domain maintenance, trail restoration, optimized LCV scoring and automated tests. | Implemented the code, verified all 86 tests and evaluated 20 benchmark runs across five configurations. |
+| T9 | Provided AC-3 preprocessing, MAC, optimized arc revision, propagation statistics, benchmark integration and automated tests. | Implemented both AC-3 modes, resolved the benchmark import issue, verified all 101 tests and executed 35 benchmark runs. |
