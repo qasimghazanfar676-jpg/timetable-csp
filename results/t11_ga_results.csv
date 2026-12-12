@@ -1,0 +1,6 @@
+instance,n_sessions,seed,population,generation_limit,crossover_rate,mutation_rate,hard_weight,hard_violations,soft_penalty,fitness,generations_run,evaluations,time_s,timed_out,success
+Synthetic-30-seed-42,30,42,80,300,0.9,0.05,1171.0,0,0.0,0.0,194,15212,3.381836000000476,False,True
+Synthetic-30-seed-42,30,43,80,300,0.9,0.05,1171.0,0,0.0,0.0,120,9440,1.9266806000014185,False,True
+Synthetic-30-seed-42,30,44,80,300,0.9,0.05,1171.0,0,0.0,0.0,299,23402,4.496325200001593,False,True
+Synthetic-30-seed-42,30,45,80,300,0.9,0.05,1171.0,0,0.0,0.0,172,13496,2.6627130000051693,False,True
+Synthetic-30-seed-42,30,46,80,300,0.9,0.05,1171.0,0,0.0,0.0,267,20906,3.975200399996538,False,True

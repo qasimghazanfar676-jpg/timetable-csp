@@ -47,3 +47,30 @@ sessions and zero modelled hard constraint violations.
 
 The reference soft penalty is 27.0.
 This score is used for subsequent optimization comparisons.
+## Genetic Algorithm Preliminary Experiment
+
+Dataset: Synthetic-30-seed-42
+Population: 80
+Maximum generations: 300
+Crossover probability: 0.9
+Mutation probability: 0.05
+Tournament size: 3
+Elite count: 2
+
+| Seed | Hard Violations | Soft Penalty | Generations | Time (s) |
+|---:|---:|---:|---:|---:|
+| 42 | 0 | 0 | 194 | 3.381836 |
+| 43 | 0 | 0 | 120 | 1.926681 |
+| 44 | 0 | 0 | 299 | 4.496325 |
+| 45 | 0 | 0 | 172 | 2.662713 |
+| 46 | 0 | 0 | 267 | 3.975200 |
+
+Success rate: 100%
+Mean soft penalty: 0.0
+Mean hard violations: 0.0
+Mean execution time: 3.288551 seconds
+Mean generations: 210.4
+
+These results demonstrate optimal solutions under the
+defined penalty function for this particular instance,
+but do not guarantee GA optimality on other datasets.
