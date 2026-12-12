@@ -73,4 +73,64 @@ Mean generations: 210.4
 
 These results demonstrate optimal solutions under the
 defined penalty function for this particular instance,
-but do not guarantee GA optimality on other datasets.
+but do not guarantee GA optimality on other datasets
+## Full Comparative Benchmarking
+
+Eight algorithm configurations were evaluated on six
+datasets using five repetitions per configuration.
+
+Total experiments: 240
+Nominal time limit: 3 seconds per run
+Successful runs: 130/240
+
+### Real SEECS Timetable Results
+
+| Method | Success Rate | Mean Time (s) | Soft Penalty |
+|---|---:|---:|---:|
+| Original timetable | N/A | N/A | 27.0 |
+| Baseline | 100% | 0.0291 | 105.0 |
+| Forward Checking | 100% | 0.1127 | 109.0 |
+| AC-3 Preprocessing | 100% | 0.1261 | 109.0 |
+| MAC | 100% | 0.1167 | 109.0 |
+| Genetic Algorithm | 100% | 3.0016 | 10.8 |
+
+The Genetic Algorithm reduced the original timetable
+penalty by 60% on average and 62.96% in its best run.
+
+### Key Findings
+
+- Baseline backtracking was fastest on the tested
+  feasible instances.
+- Forward Checking substantially reduced repeated
+  domain calculations and candidate assignment attempts.
+- Improved CSP configurations solved all feasible datasets.
+- AC-3 performed no additional pruning on feasible datasets.
+- GA achieved 100% success on the real, 30-session and
+  60-session datasets.
+- GA failed to establish feasibility on the 100-session
+  and 150-session datasets within the configured budget.
+- All configurations timed out on the impossible instance.
+- MAC performed an average of 58,611.6 additional value
+  removals on the impossible instance.
+
+### Experimental Limitations
+
+- Feasible datasets required zero CSP backtracks.
+- CSP establishes feasibility while GA additionally
+  optimizes solution quality.
+- Synthetic dataset generation uses a fixed seed.
+- Domain entries are not equivalent to physical RAM usage.
+- Candidate assignment counts and GA fitness evaluations
+  are not directly comparable.
+- One 150-session GA run exceeded the nominal time limit,
+  taking 7.708 seconds. This measurement was retained.
+- Timeout enforcement is cooperative, not a strict deadline.
+- Timetable quality improvements apply to the defined
+  scoring function and modelled constraints.
+
+### Motivation for Hybrid Optimization
+
+CSP reliably establishes feasibility, while GA can improve
+solution quality. A hybrid approach will combine these
+strengths by using feasible CSP assignments to initialize
+the optimization process..
