@@ -1,27 +1,29 @@
-import time
 import sys
+import time
 
-from ttsched.constraints import is_consistent
+from ttsched.constraints import (
+    is_consistent,
+    pair_violations
+)
 
 
-def solve(
+class SearchTimeout(Exception):
+    pass
+
+
+def _search(
     inst,
     mrv=False,
     degree=False,
     lcv=False,
-    fc=False,
-    ac3="off",
     time_limit=None,
-    seed=None
+    count_all=False
 ):
-    if mrv or degree or lcv or fc or ac3 != "off":
-        raise NotImplementedError(
-            "Improved CSP features will be implemented in T7-T9."
-        )
-
     start_time = time.perf_counter()
 
     assignment = {}
+    solution = None
+    solution_count = 0
 
     stats = {
         "status": "no_solution",
@@ -34,7 +36,6 @@ def solve(
 
     sessions = inst.sessions
 
-    # Fixed value ordering: day, slot, room.
     values = [
         (day, slot, room.id)
         for day in range(inst.days)
@@ -42,75 +43,281 @@ def solve(
         for room in sorted(inst.rooms, key=lambda r: r.id)
     ]
 
-    stats["peak_domain_entries"] = len(values)
+    neighbours = {
+        session.id: [
+            other
+            for other in sessions
+            if other.id != session.id
+            and (
+                session.instructor == other.instructor
+                or set(session.sections) & set(other.sections)
+            )
+        ]
+        for session in sessions
+    } if degree or lcv else {}
 
-    def timed_out():
-        return (
+    active_entries = len(values)
+    stats["peak_domain_entries"] = active_entries
+
+    def check_timeout():
+        if (
             time_limit is not None
             and time.perf_counter() - start_time >= time_limit
+        ):
+            raise SearchTimeout()
+
+    def record_peak(extra=0):
+        stats["peak_domain_entries"] = max(
+            stats["peak_domain_entries"],
+            active_entries + extra
         )
 
-    def backtrack(index):
-
-        if timed_out():
-            return "timeout"
-
-        stats["max_depth"] = max(
-            stats["max_depth"], index
-        )
-
-        # Every session has been assigned.
-        if index == len(sessions):
-            return "solved"
-
-        session = sessions[index]
+    def legal_values(session):
+        legal = []
 
         for value in values:
+            check_timeout()
 
-            if timed_out():
-                return "timeout"
-
-            stats["nodes"] += 1
-
-            if not is_consistent(
+            if is_consistent(
                 inst, assignment, session.id, value
             ):
-                continue
+                legal.append(value)
 
-            assignment[session.id] = value
+        return legal
 
-            result = backtrack(index + 1)
+    def remaining_degree(session):
+        return sum(
+            other.id not in assignment
+            for other in neighbours[session.id]
+        )
 
-            if result == "solved":
-                return "solved"
+    def select_session():
 
-            del assignment[session.id]
+        unassigned = [
+            session for session in sessions
+            if session.id not in assignment
+        ]
 
-            if result == "timeout":
-                return "timeout"
+        # Preserve baseline ordering.
+        if not (mrv or degree or lcv):
+            return unassigned[0], values
 
-            stats["backtracks"] += 1
+        domains = {}
+        domain_entries = 0
 
-        return "no_solution"
+        if mrv or lcv:
 
-    # Allow recursion for larger timetable instances.
+            for session in unassigned:
+
+                domain = legal_values(session)
+
+                domains[session.id] = domain
+                domain_entries += len(domain)
+
+                record_peak(domain_entries)
+
+        if mrv:
+
+            selected = min(
+                unassigned,
+                key=lambda s: (
+                    len(domains[s.id]),
+                    -remaining_degree(s) if degree else 0,
+                    s.id
+                )
+            )
+
+        elif degree:
+
+            selected = min(
+                unassigned,
+                key=lambda s: (
+                    -remaining_degree(s),
+                    s.id
+                )
+            )
+
+        else:
+            selected = unassigned[0]
+
+        selected_values = domains.get(
+            selected.id, values
+        )
+
+        if lcv:
+
+            remaining_neighbours = [
+                other
+                for other in neighbours[selected.id]
+                if other.id not in assignment
+            ]
+
+            def lcv_score(value):
+
+                eliminated = 0
+
+                for other in remaining_neighbours:
+
+                    for other_value in domains[other.id]:
+
+                        check_timeout()
+
+                        if pair_violations(
+                            selected,
+                            value,
+                            other,
+                            other_value
+                        ):
+                            eliminated += 1
+
+                return eliminated, value
+
+            selected_values.sort(key=lcv_score)
+
+        return selected, selected_values
+
+    def backtrack():
+
+        nonlocal solution
+        nonlocal solution_count
+        nonlocal active_entries
+
+        check_timeout()
+
+        stats["max_depth"] = max(
+            stats["max_depth"],
+            len(assignment)
+        )
+
+        if len(assignment) == len(sessions):
+
+            solution_count += 1
+
+            if solution is None:
+                solution = assignment.copy()
+
+            return True
+
+        session, ordered_values = select_session()
+
+        stored_entries = (
+            len(ordered_values)
+            if ordered_values is not values
+            else 0
+        )
+
+        active_entries += stored_entries
+        record_peak()
+
+        found_solution = False
+
+        try:
+
+            for value in ordered_values:
+
+                check_timeout()
+
+                stats["nodes"] += 1
+
+                if not is_consistent(
+                    inst, assignment, session.id, value
+                ):
+                    continue
+
+                assignment[session.id] = value
+
+                try:
+                    found = backtrack()
+
+                finally:
+                    del assignment[session.id]
+
+                if found:
+
+                    found_solution = True
+
+                    if not count_all:
+                        return True
+
+                else:
+                    stats["backtracks"] += 1
+
+            return found_solution
+
+        finally:
+            active_entries -= stored_entries
+
     original_limit = sys.getrecursionlimit()
 
     try:
+
         required_limit = len(sessions) + 200
 
         if required_limit > original_limit:
             sys.setrecursionlimit(required_limit)
 
-        status = backtrack(0)
+        found = backtrack()
+
+        stats["status"] = (
+            "solved" if found else "no_solution"
+        )
+
+    except SearchTimeout:
+
+        stats["status"] = "timeout"
+        solution = None
 
     finally:
+
         sys.setrecursionlimit(original_limit)
 
-    stats["status"] = status
-    stats["time_s"] = time.perf_counter() - start_time
+        stats["time_s"] = (
+            time.perf_counter() - start_time
+        )
 
-    if status == "solved":
-        return assignment, stats
+    return solution, stats, solution_count
 
-    return None, stats
+
+def solve(
+    inst,
+    mrv=False,
+    degree=False,
+    lcv=False,
+    fc=False,
+    ac3="off",
+    time_limit=None,
+    seed=None
+):
+
+    if fc or ac3 != "off":
+        raise NotImplementedError(
+            "Forward checking and AC-3 arrive in T8-T9."
+        )
+
+    assignment, stats, _ = _search(
+        inst,
+        mrv=mrv,
+        degree=degree,
+        lcv=lcv,
+        time_limit=time_limit
+    )
+
+    return assignment, stats
+
+
+def count_solutions(
+    inst,
+    mrv=False,
+    degree=False,
+    lcv=False
+):
+
+    _, _, count = _search(
+        inst,
+        mrv=mrv,
+        degree=degree,
+        lcv=lcv,
+        count_all=True
+    )
+
+    return count

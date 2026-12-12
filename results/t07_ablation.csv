@@ -1,0 +1,17 @@
+method,instance,n_sessions,synthetic,seed,status,time_s,nodes,backtracks,max_depth,peak_domain_entries,hard_violations,soft_penalty,success
+baseline,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,solved,0.03421369999705348,2287,0,41,385,0,,True
+mrv,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,timeout,3.0002480000039213,23,0,23,5775,,,False
+mrv+degree,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,timeout,3.0000476999994135,25,0,25,5775,,,False
+mrv+degree+lcv,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,timeout,3.0000319000027957,17,0,17,5775,,,False
+baseline,Synthetic-30-seed-42,30,True,42,solved,0.008043499998166226,465,0,30,70,0,,True
+mrv,Synthetic-30-seed-42,30,True,42,solved,0.46768319999682717,30,0,30,2170,0,,True
+mrv+degree,Synthetic-30-seed-42,30,True,42,solved,0.46431489999667974,30,0,30,2170,0,,True
+mrv+degree+lcv,Synthetic-30-seed-42,30,True,42,solved,1.2221658999987994,30,0,30,2170,0,,True
+baseline,Synthetic-60-seed-42,60,True,42,solved,0.05338770000525983,1831,0,60,105,0,,True
+mrv,Synthetic-60-seed-42,60,True,42,timeout,3.0000779000038165,32,0,32,6405,,,False
+mrv+degree,Synthetic-60-seed-42,60,True,42,timeout,3.000076699994679,29,0,29,6405,,,False
+mrv+degree+lcv,Synthetic-60-seed-42,60,True,42,timeout,3.000067199995101,14,0,14,6405,,,False
+baseline,Synthetic-100-seed-42,100,True,42,solved,0.23047219999716617,5062,0,100,175,0,,True
+mrv,Synthetic-100-seed-42,100,True,42,timeout,3.0000491999962833,11,0,11,17675,,,False
+mrv+degree,Synthetic-100-seed-42,100,True,42,timeout,3.000075800002378,10,0,10,17675,,,False
+mrv+degree+lcv,Synthetic-100-seed-42,100,True,42,timeout,3.000087699998403,2,0,2,17675,,,False
