@@ -1,0 +1,13 @@
+{
+    "instance": "SEECS Fall 2026 - 2K23 BEE A-D",
+    "n_sessions": 41,
+    "hard_violations": 0,
+    "soft_penalty": 27.0,
+    "breakdown": {
+        "student_gaps": 0,
+        "instructor_gaps": 3,
+        "early_classes": 10,
+        "late_classes": 11,
+        "course_distribution": 0
+    }
+}
