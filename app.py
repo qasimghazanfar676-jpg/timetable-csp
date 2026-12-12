@@ -13,6 +13,7 @@ from ttsched.dataset_ui import dataset_page
 from ttsched.generator import make_instance
 from ttsched.csp_solver import solve
 from ttsched.ga import run_ga
+from ttsched.hybrid import run_hybrid
 from ttsched.bench import ABLATION_METHODS
 
 from ttsched.display import (
@@ -52,7 +53,8 @@ METHOD_LABELS = {
     "mrv+degree+lcv+fc": "Improved CSP + Forward Checking",
     "mrv+degree+lcv+fc+pre": "Improved CSP + AC-3",
     "mrv+degree+lcv+fc+mac": "Improved CSP + MAC",
-    "ga": "Genetic Algorithm"
+    "ga": "Genetic Algorithm",
+    "hybrid": "Hybrid Optimization (CSP + GA)"
 }
 
 
@@ -196,6 +198,15 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
+
+
+PLOT_LABELS.update({
+    "11_hybrid_success_rate.png": "Hybrid Success Rate",
+    "12_hybrid_soft_penalty.png": "Hybrid Solution Quality",
+    "13_hybrid_execution_time.png": "Hybrid Execution Time",
+    "14_hybrid_convergence.png": "Hybrid Convergence"
+})
 
 
 def hero(title, description):
@@ -476,7 +487,7 @@ def overview_page():
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Algorithms", 8)
+    c1.metric("Algorithms", 9)
     c2.metric("Benchmark runs", 240)
     c3.metric("Datasets evaluated", 6)
     c4.metric("Performance graphs", 10)
@@ -563,8 +574,8 @@ def overview_page():
         )
 
     st.info(
-        "Hybrid optimization and timetable repair "
-        "will be integrated in the next development phase."
+        "Hybrid optimization is available. "
+        "Timetable repair is the next development phase."
     )
 
 
@@ -716,20 +727,20 @@ def generator_page():
                 key=f"preference_{key}"
             )
 
-        if method != "ga":
+        if method not in {"ga", "hybrid"}:
 
             st.info(
                 "CSP uses these weights for evaluation only. "
-                "Select Genetic Algorithm to optimize "
+                "Select GA or Hybrid Optimization to optimize "
                 "your timetable using these preferences."
             )
 
     ga_options = {}
 
-    if method == "ga":
+    if method in {"ga", "hybrid"}:
 
         with st.expander(
-            "Genetic Algorithm parameters",
+            "Evolutionary optimization parameters",
             expanded=True
         ):
 
@@ -740,8 +751,9 @@ def generator_page():
                     "Population size",
                     min_value=10,
                     max_value=300,
-                    value=80,
-                    step=10
+                    value=40 if method == "hybrid" else 80,
+                    step=10,
+                    key=f"{method}_population"
                 )
             )
 
@@ -750,8 +762,9 @@ def generator_page():
                     "Maximum generations",
                     min_value=10,
                     max_value=1000,
-                    value=300,
-                    step=10
+                    value=200 if method == "hybrid" else 300,
+                    step=10,
+                    key=f"{method}_generations"
                 )
             )
 
@@ -764,6 +777,24 @@ def generator_page():
                 "Mutation probability",
                 0.0, 0.5, 0.05, 0.01
             )
+
+    hybrid_fraction = 0.4
+
+    if method == "hybrid":
+
+        hybrid_fraction = st.slider(
+            "CSP share of total time budget",
+            min_value=0.1,
+            max_value=1.0,
+            value=0.4,
+            step=0.1
+        )
+
+        st.caption(
+            "CSP establishes feasibility first. "
+            "The remaining time is available for "
+            "evolutionary optimization."
+        )
 
     c1, c2 = st.columns(2)
 
@@ -820,7 +851,18 @@ def generator_page():
                 "Executing scheduling algorithm..."
             ):
 
-                if method == "ga":
+                if method == "hybrid":
+
+                    assignment, stats = run_hybrid(
+                        inst,
+                        seed=int(solver_seed),
+                        time_limit=time_limit,
+                        weights=weights,
+                        csp_fraction=hybrid_fraction,
+                        **ga_options
+                    )
+
+                elif method == "ga":
 
                     assignment, stats = run_ga(
                         inst,
@@ -1037,6 +1079,46 @@ def analysis_page():
                     "Improvement over original timetable",
                     f"{improvement:.1f}%"
                 )
+
+    if stats.get("initial_soft_penalty") is not None:
+
+        st.subheader("Hybrid optimization performance")
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Initial CSP penalty",
+            f"{stats['initial_soft_penalty']:.1f}"
+        )
+
+        c2.metric(
+            "Optimized penalty",
+            f"{stats['soft_penalty']:.1f}"
+        )
+
+        c3.metric(
+            "Optimization improvement",
+            f"{stats['improvement_percent']:.1f}%"
+        )
+
+        c1, c2 = st.columns(2)
+
+        c1.metric(
+            "CSP phase",
+            f"{stats['csp_time_s']:.3f} s"
+        )
+
+        c2.metric(
+            "Evolutionary phase",
+            f"{stats['optimization_time_s']:.3f} s"
+        )
+
+        if stats.get("timed_out"):
+
+            st.info(
+                "Optimization budget exhausted. "
+                "The best feasible timetable has been retained."
+            )
 
     st.subheader("Algorithm statistics")
 
