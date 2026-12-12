@@ -32,6 +32,25 @@ METHODS = {
 }
 
 
+ABLATION_METHODS = {
+    "baseline": {},
+
+    "mrv": {
+        "mrv": True
+    },
+
+    "mrv+degree": {
+        "mrv": True,
+        "degree": True
+    },
+
+    "mrv+degree+lcv": {
+        "mrv": True,
+        "degree": True,
+        "lcv": True
+    }
+}
+
 def run_benchmark(
     instances,
     methods=None,
