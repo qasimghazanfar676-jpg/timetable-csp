@@ -1,0 +1,16 @@
+method,instance,n_sessions,synthetic,seed,status,time_s,nodes,backtracks,max_depth,peak_domain_entries,hard_violations,soft_penalty,success
+baseline,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,solved,0.027130900001793634,2287,0,41,385,0,,True
+baseline,SEECS Fall 2026 - 2K23 BEE A-D,41,False,43,solved,0.02649010000459384,2287,0,41,385,0,,True
+baseline,SEECS Fall 2026 - 2K23 BEE A-D,41,False,44,solved,0.02572439999494236,2287,0,41,385,0,,True
+baseline,Synthetic-30-seed-42,30,True,42,solved,0.010110899995197542,465,0,30,70,0,,True
+baseline,Synthetic-30-seed-42,30,True,43,solved,0.008617499996034894,465,0,30,70,0,,True
+baseline,Synthetic-30-seed-42,30,True,44,solved,0.008248700003605336,465,0,30,70,0,,True
+baseline,Synthetic-60-seed-42,60,True,42,solved,0.053733000000647735,1831,0,60,105,0,,True
+baseline,Synthetic-60-seed-42,60,True,43,solved,0.057967100001405925,1831,0,60,105,0,,True
+baseline,Synthetic-60-seed-42,60,True,44,solved,0.06485699999757344,1831,0,60,105,0,,True
+baseline,Synthetic-100-seed-42,100,True,42,solved,0.2751477999991039,5062,0,100,175,0,,True
+baseline,Synthetic-100-seed-42,100,True,43,solved,0.2750737999958801,5062,0,100,175,0,,True
+baseline,Synthetic-100-seed-42,100,True,44,solved,0.2699079999947571,5062,0,100,175,0,,True
+baseline,Synthetic-30-seed-42-impossible,30,True,42,timeout,3.0000319000027957,150293,2136,29,70,,,False
+baseline,Synthetic-30-seed-42-impossible,30,True,43,timeout,3.0000197000044864,144292,2049,29,70,,,False
+baseline,Synthetic-30-seed-42-impossible,30,True,44,timeout,3.000015199999325,146057,2074,29,70,,,False
