@@ -1,0 +1,566 @@
+{
+    "name": "SEECS Fall 2026 - 2K23 BEE A-D",
+    "days": 5,
+    "slots": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+    ],
+    "rooms": [
+        {
+            "id": "CL-07-PG Block",
+            "capacity": null,
+            "kind": "lab"
+        },
+        {
+            "id": "CL-08-PG Block",
+            "capacity": null,
+            "kind": "lab"
+        },
+        {
+            "id": "CL-09-SMRIMMS",
+            "capacity": null,
+            "kind": "lab"
+        },
+        {
+            "id": "CR-23-Acad Block",
+            "capacity": null,
+            "kind": "lecture"
+        },
+        {
+            "id": "CR-27-Acad Block",
+            "capacity": null,
+            "kind": "lecture"
+        },
+        {
+            "id": "CR-28-Acad Block",
+            "capacity": null,
+            "kind": "lecture"
+        },
+        {
+            "id": "CR-29-Acad Block",
+            "capacity": null,
+            "kind": "lecture"
+        },
+        {
+            "id": "CR-31-Acad Block",
+            "capacity": null,
+            "kind": "lecture"
+        },
+        {
+            "id": "Control System Lab-UG Block",
+            "capacity": null,
+            "kind": "lab"
+        },
+        {
+            "id": "Embedded Systems Lab-PG Block",
+            "capacity": null,
+            "kind": "lab"
+        },
+        {
+            "id": "NCDC Lab-SINES",
+            "capacity": null,
+            "kind": "lab"
+        }
+    ],
+    "sessions": [
+        {
+            "id": "S001",
+            "course": "Engineering Project Management",
+            "group": "A",
+            "instructor": "Dr. Muhammad Yousaf",
+            "sections": [
+                "2K23-BEE-A"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S002",
+            "course": "Computer Architecture & Organization",
+            "group": "Gp-01",
+            "instructor": "Mr. Muhammad Ali",
+            "sections": [
+                "EE-321:Gp-01"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S003",
+            "course": "Embedded System Design",
+            "group": "Gp-01",
+            "instructor": "Dr. Wajid Mumtaz",
+            "sections": [
+                "EE-423:Gp-01"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S004",
+            "course": "Machine Learning",
+            "group": "Gp-01",
+            "instructor": "Mr. Munadi Ahmad Sial",
+            "sections": [
+                "CS-471:Gp-01"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S005",
+            "course": "Computer Architecture & Organization",
+            "group": "Gp-02",
+            "instructor": "Mr. Muhammad Ali",
+            "sections": [
+                "EE-321:Gp-02"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S006",
+            "course": "Computer Vision",
+            "group": "Gp-02",
+            "instructor": "Dr. Tauseef Ur Rehman",
+            "sections": [
+                "CS-477:Gp-02"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S007",
+            "course": "Embedded System Design",
+            "group": "Gp-02",
+            "instructor": "Dr. Shahzad Younis",
+            "sections": [
+                "EE-423:Gp-02"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S008",
+            "course": "Machine Learning",
+            "group": "Gp-02",
+            "instructor": "Mr. Munadi Ahmad Sial",
+            "sections": [
+                "CS-471:Gp-02"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S009",
+            "course": "Mobile Communications Systems",
+            "group": "Gp-02",
+            "instructor": "Dr. Muhammad Saad Zia",
+            "sections": [
+                "EE-451:Gp-02"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S010",
+            "course": "Power System Analysis and Design",
+            "group": "1x",
+            "instructor": "Dr. Kamran Zeb",
+            "sections": [
+                "EE-461:1x"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S011",
+            "course": "Computer Vision",
+            "group": "Gp-01",
+            "instructor": "Dr. Tauseef Ur Rehman",
+            "sections": [
+                "CS-477:Gp-01"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S012",
+            "course": "Digital IC Design",
+            "group": "1x",
+            "instructor": "Dr. Usman Zabit",
+            "sections": [
+                "EE-410:1x"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S013",
+            "course": "Machine Learning",
+            "group": "Gp-03",
+            "instructor": "Dr. Neelma Naz",
+            "sections": [
+                "CS-471:Gp-03"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S014",
+            "course": "Computer Architecture & Organization",
+            "group": "Gp-01",
+            "instructor": "Mr. Muhammad Ali",
+            "sections": [
+                "EE-321:Gp-01"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S015",
+            "course": "Embedded System Design",
+            "group": "Gp-01",
+            "instructor": "Dr. Wajid Mumtaz",
+            "sections": [
+                "EE-423:Gp-01"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S016",
+            "course": "Machine Learning",
+            "group": "Gp-01",
+            "instructor": "Mr. Munadi Ahmad Sial",
+            "sections": [
+                "CS-471:Gp-01"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S017",
+            "course": "Computer Architecture & Organization",
+            "group": "Gp-02",
+            "instructor": "Mr. Muhammad Ali",
+            "sections": [
+                "EE-321:Gp-02"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S018",
+            "course": "Computer Vision",
+            "group": "Gp-02",
+            "instructor": "Dr. Tauseef Ur Rehman",
+            "sections": [
+                "CS-477:Gp-02"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S019",
+            "course": "Embedded System Design",
+            "group": "Gp-02",
+            "instructor": "Dr. Shahzad Younis",
+            "sections": [
+                "EE-423:Gp-02"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S020",
+            "course": "Machine Learning",
+            "group": "Gp-02",
+            "instructor": "Mr. Munadi Ahmad Sial",
+            "sections": [
+                "CS-471:Gp-02"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S021",
+            "course": "Mobile Communications Systems",
+            "group": "Gp-01",
+            "instructor": "Dr. Syed Ali Hassan",
+            "sections": [
+                "EE-451:Gp-01"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S022",
+            "course": "Mobile Communications Systems",
+            "group": "Gp-02",
+            "instructor": "Dr. Muhammad Saad Zia",
+            "sections": [
+                "EE-451:Gp-02"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S023",
+            "course": "Power System Analysis and Design",
+            "group": "1x",
+            "instructor": "Dr. Kamran Zeb",
+            "sections": [
+                "EE-461:1x"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S024",
+            "course": "Engineering Project Management",
+            "group": "B",
+            "instructor": "Dr. Muhammad Yousaf",
+            "sections": [
+                "2K23-BEE-B"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S025",
+            "course": "Mobile Communications Systems",
+            "group": "Gp-01",
+            "instructor": "Dr. Syed Ali Hassan",
+            "sections": [
+                "EE-451:Gp-01"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S026",
+            "course": "Computer Vision",
+            "group": "Gp-01",
+            "instructor": "Dr. Tauseef Ur Rehman",
+            "sections": [
+                "CS-477:Gp-01"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S027",
+            "course": "Digital IC Design",
+            "group": "1x",
+            "instructor": "Dr. Usman Zabit",
+            "sections": [
+                "EE-410:1x"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S028",
+            "course": "Machine Learning",
+            "group": "Gp-03",
+            "instructor": "Dr. Neelma Naz",
+            "sections": [
+                "CS-471:Gp-03"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S029",
+            "course": "Computer Architecture & Organization",
+            "group": "Gp-02",
+            "instructor": "Mr. Muhammad Ali",
+            "sections": [
+                "EE-321:Gp-02"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S030",
+            "course": "Computer Vision",
+            "group": "Gp-02",
+            "instructor": "Dr. Tauseef Ur Rehman",
+            "sections": [
+                "CS-477:Gp-02"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S031",
+            "course": "Embedded System Design",
+            "group": "Gp-02",
+            "instructor": "Dr. Shahzad Younis",
+            "sections": [
+                "EE-423:Gp-02"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S032",
+            "course": "Machine Learning",
+            "group": "Gp-02",
+            "instructor": "Mr. Munadi Ahmad Sial",
+            "sections": [
+                "CS-471:Gp-02"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S033",
+            "course": "Computer Vision",
+            "group": "Gp-01",
+            "instructor": "Dr. Tauseef Ur Rehman",
+            "sections": [
+                "CS-477:Gp-01"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S034",
+            "course": "Digital IC Design",
+            "group": "1x",
+            "instructor": "Dr. Usman Zabit",
+            "sections": [
+                "EE-410:1x"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S035",
+            "course": "Machine Learning",
+            "group": "Gp-03",
+            "instructor": "Dr. Neelma Naz",
+            "sections": [
+                "CS-471:Gp-03"
+            ],
+            "size": null,
+            "duration": 1,
+            "kind": "lecture"
+        },
+        {
+            "id": "S036",
+            "course": "Analog IC Design",
+            "group": "1x",
+            "instructor": "Dr. Saman Fatima",
+            "sections": [
+                "EE-XXX:1x"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S037",
+            "course": "Computer Architecture & Organization",
+            "group": "Gp-01",
+            "instructor": "Mr. Muhammad Ali",
+            "sections": [
+                "EE-321:Gp-01"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S038",
+            "course": "Embedded System Design",
+            "group": "Gp-01",
+            "instructor": "Dr. Wajid Mumtaz",
+            "sections": [
+                "EE-423:Gp-01"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S039",
+            "course": "Machine Learning",
+            "group": "Gp-01",
+            "instructor": "Mr. Munadi Ahmad Sial",
+            "sections": [
+                "CS-471:Gp-01"
+            ],
+            "size": null,
+            "duration": 3,
+            "kind": "lab"
+        },
+        {
+            "id": "S040",
+            "course": "Engineering Project Management",
+            "group": "C",
+            "instructor": "Dr. Muhammad Yousaf",
+            "sections": [
+                "2K23-BEE-C"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        },
+        {
+            "id": "S041",
+            "course": "Engineering Project Management",
+            "group": "D",
+            "instructor": "Dr. Muhammad Yousaf",
+            "sections": [
+                "2K23-BEE-D"
+            ],
+            "size": null,
+            "duration": 2,
+            "kind": "lecture"
+        }
+    ],
+    "instructor_unavailable": {},
+    "synthetic": false
+}

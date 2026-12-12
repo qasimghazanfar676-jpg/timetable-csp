@@ -1,0 +1,207 @@
+{
+    "S001": [
+        0,
+        0,
+        "CR-27-Acad Block"
+    ],
+    "S002": [
+        0,
+        2,
+        "CR-29-Acad Block"
+    ],
+    "S003": [
+        0,
+        2,
+        "CR-27-Acad Block"
+    ],
+    "S004": [
+        0,
+        2,
+        "CR-28-Acad Block"
+    ],
+    "S005": [
+        0,
+        5,
+        "CR-31-Acad Block"
+    ],
+    "S006": [
+        0,
+        5,
+        "CR-29-Acad Block"
+    ],
+    "S007": [
+        0,
+        5,
+        "CR-27-Acad Block"
+    ],
+    "S008": [
+        0,
+        5,
+        "CR-28-Acad Block"
+    ],
+    "S009": [
+        0,
+        7,
+        "CR-28-Acad Block"
+    ],
+    "S010": [
+        0,
+        7,
+        "CR-27-Acad Block"
+    ],
+    "S011": [
+        1,
+        0,
+        "CR-28-Acad Block"
+    ],
+    "S012": [
+        1,
+        0,
+        "CR-29-Acad Block"
+    ],
+    "S013": [
+        1,
+        0,
+        "CR-27-Acad Block"
+    ],
+    "S014": [
+        1,
+        2,
+        "CR-29-Acad Block"
+    ],
+    "S015": [
+        1,
+        2,
+        "CR-27-Acad Block"
+    ],
+    "S016": [
+        1,
+        2,
+        "CR-28-Acad Block"
+    ],
+    "S017": [
+        1,
+        3,
+        "CR-31-Acad Block"
+    ],
+    "S018": [
+        1,
+        3,
+        "CR-29-Acad Block"
+    ],
+    "S019": [
+        1,
+        3,
+        "CR-27-Acad Block"
+    ],
+    "S020": [
+        1,
+        3,
+        "CR-28-Acad Block"
+    ],
+    "S021": [
+        1,
+        5,
+        "CR-27-Acad Block"
+    ],
+    "S022": [
+        1,
+        6,
+        "CR-28-Acad Block"
+    ],
+    "S023": [
+        1,
+        6,
+        "CR-27-Acad Block"
+    ],
+    "S024": [
+        2,
+        0,
+        "CR-27-Acad Block"
+    ],
+    "S025": [
+        2,
+        2,
+        "CR-27-Acad Block"
+    ],
+    "S026": [
+        2,
+        5,
+        "CL-09-SMRIMMS"
+    ],
+    "S027": [
+        2,
+        5,
+        "CL-07-PG Block"
+    ],
+    "S028": [
+        2,
+        5,
+        "CL-08-PG Block"
+    ],
+    "S029": [
+        3,
+        0,
+        "Control System Lab-UG Block"
+    ],
+    "S030": [
+        3,
+        0,
+        "CL-09-SMRIMMS"
+    ],
+    "S031": [
+        3,
+        0,
+        "Embedded Systems Lab-PG Block"
+    ],
+    "S032": [
+        3,
+        0,
+        "CL-08-PG Block"
+    ],
+    "S033": [
+        3,
+        3,
+        "CR-28-Acad Block"
+    ],
+    "S034": [
+        3,
+        3,
+        "CR-29-Acad Block"
+    ],
+    "S035": [
+        3,
+        3,
+        "CR-23-Acad Block"
+    ],
+    "S036": [
+        3,
+        5,
+        "NCDC Lab-SINES"
+    ],
+    "S037": [
+        3,
+        5,
+        "Control System Lab-UG Block"
+    ],
+    "S038": [
+        3,
+        5,
+        "Embedded Systems Lab-PG Block"
+    ],
+    "S039": [
+        3,
+        5,
+        "CL-08-PG Block"
+    ],
+    "S040": [
+        4,
+        0,
+        "CR-27-Acad Block"
+    ],
+    "S041": [
+        4,
+        2,
+        "CR-29-Acad Block"
+    ]
+}
