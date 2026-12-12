@@ -1,0 +1,3 @@
+method,instance,n_sessions,synthetic,seed,status,time_s,nodes,backtracks,max_depth,peak_domain_entries,hard_violations,soft_penalty,success
+baseline,SEECS Fall 2026 - 2K23 BEE A-D,41,False,42,solved,0.03400269999838201,2287,0,41,385,0,,True
+baseline,Synthetic-30-seed-42,30,True,42,solved,0.011335999995935708,465,0,30,70,0,,True
