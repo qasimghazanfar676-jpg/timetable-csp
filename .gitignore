@@ -20,3 +20,8 @@ __pycache__/
 
 # Temporary files
 *.tmp
+# Local timetable database
+instance/*.db
+instance/*.db-wal
+instance/*.db-shm
+instance/*.db-journal

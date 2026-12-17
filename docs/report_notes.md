@@ -224,3 +224,84 @@ with feasibility-preserving crossover and mutation.
   in separate experimental runs.
 - Improvements apply only to the modelled constraints
   and selected soft constraint weights.
+
+## Timetable Repair and Fresh-CSP Comparison
+
+Repair uses local backtracking with MRV, preserving unaffected assignments.
+When local repair cannot succeed it permits bounded additional moves. Among
+solutions examined, it prioritizes the number of changed assignments and then
+the weighted soft penalty. Its time and move limits mean global minimum-change
+optimality is not guaranteed.
+
+The updated T15 experiment compares the same 10 disruptions (five instructors,
+five classrooms) affecting the 41-session original SEECS timetable. Both
+algorithms receive a three-second cooperative budget and the same restriction;
+the fresh CSP uses MRV, degree, LCV and forward checking with a restriction-aware
+domain filter and no starting timetable. Every original schedule has at least
+one conflict after the restriction, and each returned solution is independently
+checked for completeness and zero modelled hard/restriction violations.
+
+| Metric | Local repair | Fresh improved CSP |
+|---|---:|---:|
+| Valid results | 10/10 | 10/10 |
+| Mean changed sessions | 1.0 | 39.1 |
+| Mean preserved sessions | 40.0 | 1.9 |
+| Mean soft penalty | 26.8 | 94.5 |
+
+Repair changes 97.44% fewer assignments on average in this experiment. This
+compares a disruption-aware search whose explicit objective is preservation
+against a fresh CSP solver whose objective is feasibility, not optimization.
+The recorded execution times are machine-dependent; reproduce with
+`python -m ttsched.repair_experiment` and use the CSV for the actual run times.
+
+## Failure and Difficulty Analysis
+
+1. **Impossible 30-session instance.** All 30 sessions require a common instructor
+   who has only 29 possible distinct periods. The pigeonhole argument establishes
+   infeasibility independently of solver output. Historical T12 methods timed
+   out; no invalid schedule was counted as a success. T14 hybrid also achieved
+   0/5 successful runs. A timeout by itself is not an infeasibility proof.
+2. **Feasible tight resource bottleneck.** Six sessions compete for six slots in
+   one room; the last session in fixed variable order can use only slot zero.
+   Fixed-order backtracking tries many alternatives before discovering that
+   constraint. MRV plus forward checking places the forced session first. The
+   controlled experiment records 1,587 candidate nodes and 261 backtracks for
+   baseline vs 6 candidate nodes and zero backtracks for improved CSP. Maximum
+   depth is six for both. Logical peak domain entries rise from 6 to 48,
+   illustrating the time/space tradeoff. Both solutions are valid.
+   Reproduce using `python -m ttsched.bottleneck_experiment`.
+3. **GA scaling.** Standalone GA had no successful runs on the 100- and 150-session
+   instances within the recorded three-second budget. Hybrid CSP–GA succeeded on
+   all five repetitions of each. This supports feasibility-first initialization;
+   it does not establish universal GA superiority or CSP optimality.
+
+## Completeness and Optimality
+
+Finite-domain exhaustive backtracking is complete if allowed to finish, including
+with sound heuristics and sound domain pruning. Active time limits remove that
+guarantee. First-feasible CSP does not minimize soft cost. GA is stochastic and
+has no guarantee of finding feasibility or a global optimum. Hybrid preserves
+feasibility once established, but can remain trapped in a local optimum. Repair
+freezes unaffected sessions initially and uses a bounded extended search, so a
+successful repair need not be globally minimal. A soft penalty of zero is
+optimal for that specific nonnegative weighted objective, not for unmodelled
+university preferences.
+
+## Consistent improvement denominators
+
+For the real dataset the hybrid mean penalty is 0.4. Relative to its initial
+CSP score of 109, improvement is 99.63%; relative to the original university
+timetable score of 27, improvement is 98.52%. Both numbers are correct with
+different baselines; state the denominator explicitly.
+
+## Private timetable persistence
+
+Local Streamlit authentication uses bcrypt password hashing, SQLite parameterized
+storage queries, server-side session state, and per-owner filtering for list,
+load, rename, delete and revision creation. Imported backups are assigned to the
+authenticated importer. Repaired versions preserve their parent schedule.
+Account isolation and migration behaviors are covered by the existing
+`test_auth.py` and `test_storage.py` suites. The user's pre-finalization
+Windows run reported 275 passing tests. The additional finalization tests cover
+restriction-aware solving, impossible filtered domains, restriction-aware
+exports, and the feasible bottleneck; rerun the complete suite before release.

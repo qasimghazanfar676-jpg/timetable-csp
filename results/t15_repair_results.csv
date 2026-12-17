@@ -1,0 +1,11 @@
+instance,scenario,target_session,seed,initial_conflicts,success,timed_out,phase,affected_sessions,changed_sessions,unchanged_sessions,initial_soft_penalty,final_soft_penalty,time_s,nodes,backtracks,scratch_success,scratch_status,scratch_changed_sessions,scratch_soft_penalty,scratch_time_s,scratch_nodes,scratch_backtracks
+SEECS Fall 2026 - 2K23 BEE A-D,Instructor unavailable,S001,42,1,True,False,local_repair,1,1,40,27.0,26.0,0.022480999992694706,63,0,True,solved,40,109.0,0.11690389999421313,41,0
+SEECS Fall 2026 - 2K23 BEE A-D,Classroom unavailable,S001,42,1,True,False,local_repair,1,1,40,27.0,26.0,0.025098999991314486,67,0,True,solved,39,66.0,0.12082899999222718,41,0
+SEECS Fall 2026 - 2K23 BEE A-D,Instructor unavailable,S002,43,1,True,False,local_repair,1,1,40,27.0,27.0,0.02044589997967705,55,0,True,solved,39,98.0,0.11436539998976514,41,0
+SEECS Fall 2026 - 2K23 BEE A-D,Classroom unavailable,S002,43,1,True,False,local_repair,1,1,40,27.0,27.0,0.02526279998710379,59,0,True,solved,38,78.0,0.11331840002094395,41,0
+SEECS Fall 2026 - 2K23 BEE A-D,Instructor unavailable,S003,44,1,True,False,local_repair,1,1,40,27.0,27.0,0.041903400007868186,69,0,True,solved,40,109.0,0.13337910000700504,41,0
+SEECS Fall 2026 - 2K23 BEE A-D,Classroom unavailable,S003,44,1,True,False,local_repair,1,1,40,27.0,27.0,0.025554399995598942,73,0,True,solved,37,78.0,0.11048800000571646,41,0
+SEECS Fall 2026 - 2K23 BEE A-D,Instructor unavailable,S004,45,1,True,False,local_repair,1,1,40,27.0,27.0,0.020445200003450736,55,0,True,solved,39,98.0,0.11280460000853054,41,0
+SEECS Fall 2026 - 2K23 BEE A-D,Classroom unavailable,S004,45,1,True,False,local_repair,1,1,40,27.0,27.0,0.03789630002574995,59,0,True,solved,38,78.0,0.15879620000487193,41,0
+SEECS Fall 2026 - 2K23 BEE A-D,Instructor unavailable,S005,46,1,True,False,local_repair,1,1,40,27.0,27.0,0.020088299992494285,57,0,True,solved,41,117.0,0.11369399999966845,41,0
+SEECS Fall 2026 - 2K23 BEE A-D,Classroom unavailable,S005,46,1,True,False,local_repair,1,1,40,27.0,27.0,0.026728999975603074,58,0,True,solved,40,114.0,0.11028500000247732,41,0

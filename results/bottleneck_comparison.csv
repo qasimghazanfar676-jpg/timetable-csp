@@ -1,0 +1,3 @@
+instance,method,success,status,time_s,nodes,backtracks,max_depth,peak_domain_entries
+Single-room forced-period bottleneck,baseline,True,solved,0.00857860001269728,1587,261,6,6
+Single-room forced-period bottleneck,mrv+degree+lcv+fc,True,solved,0.0005533000221475959,6,0,6,48
