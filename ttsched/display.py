@@ -192,7 +192,7 @@ def build_weekly_grid(
     return grid
 
 
-def timetable_summary(inst, assignment, weights=None):
+def timetable_summary(inst, assignment, weights=None, restrictions=None):
 
     weights = normalize_weights(weights)
 
@@ -210,6 +210,17 @@ def timetable_summary(inst, assignment, weights=None):
         inst, assignment
     )
 
+    if restrictions:
+        from ttsched.repair import restriction_violations, validate_restrictions
+        validate_restrictions(inst, restrictions)
+        for session in inst.sessions:
+            if session.id in assignment:
+                violations.extend(
+                    (kind, (session.id,))
+                    for kind in restriction_violations(
+                        session, assignment[session.id], restrictions
+                    )
+                )
     penalty, breakdown = soft_penalty(
         inst, assignment
     , weights=weights)
@@ -310,8 +321,9 @@ def export_report(
             "instance": inst.name,
             "algorithm": method,
             "summary": timetable_summary(
-                inst, assignment
-            , weights=weights),
+                inst, assignment, weights=weights,
+                restrictions=stats.get("restrictions", [])
+            ),
             "statistics": stats,
             "assignment": assignment
         },

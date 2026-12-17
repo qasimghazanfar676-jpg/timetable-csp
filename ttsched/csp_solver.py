@@ -19,7 +19,8 @@ def _search(
     degree=False,
     lcv=False,
     time_limit=None,
-    count_all=False
+    count_all=False,
+    value_filter=None
 ):
     start_time = time.perf_counter()
 
@@ -80,7 +81,7 @@ def _search(
         for value in values:
             check_timeout()
 
-            if is_consistent(
+            if (value_filter is None or value_filter(session, value)) and is_consistent(
                 inst, assignment, session.id, value
             ):
                 legal.append(value)
@@ -219,7 +220,7 @@ def _search(
 
                 stats["nodes"] += 1
 
-                if not is_consistent(
+                if (value_filter is not None and not value_filter(session, value)) or not is_consistent(
                     inst, assignment, session.id, value
                 ):
                     continue
@@ -285,7 +286,8 @@ def _search_fc(
     lcv=False,
     ac3="off",
     time_limit=None,
-    count_all=False
+    count_all=False,
+    value_filter=None
 ):
     start_time = time.perf_counter()
 
@@ -380,7 +382,7 @@ def _search_fc(
 
                         if not unary_violations(
                             inst, session, value
-                        ):
+                        ) and (value_filter is None or value_filter(session, value)):
 
                             domains[session.id].add(value)
 
@@ -838,7 +840,8 @@ def solve(
     fc=False,
     ac3="off",
     time_limit=None,
-    seed=None
+    seed=None,
+    value_filter=None
 ):
 
     if ac3 not in {"off", "pre", "mac"}:
@@ -855,7 +858,8 @@ def solve(
             degree=degree,
             lcv=lcv,
             ac3=ac3,
-            time_limit=time_limit
+            time_limit=time_limit,
+            value_filter=value_filter
         )
 
     else:
@@ -865,7 +869,8 @@ def solve(
             mrv=mrv,
             degree=degree,
             lcv=lcv,
-            time_limit=time_limit
+            time_limit=time_limit,
+            value_filter=value_filter
         )
 
     return assignment, stats

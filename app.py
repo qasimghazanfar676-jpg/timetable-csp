@@ -5,6 +5,10 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from ttsched.auth_ui import (
+    require_login,
+    account_sidebar
+)
 from ttsched.model import load_instance
 from ttsched.preferences import normalize_weights
 from ttsched.constraints import DEFAULT_WEIGHTS, soft_penalty
@@ -14,6 +18,18 @@ from ttsched.generator import make_instance
 from ttsched.csp_solver import solve
 from ttsched.ga import run_ga
 from ttsched.hybrid import run_hybrid
+from ttsched.repair import repair_violations
+from ttsched.repair_ui import repair_page
+from ttsched.user_storage import (
+    init_storage,
+    save_timetable,
+    load_timetable,
+    evaluate_result
+)
+from ttsched.storage_ui import (
+    saved_timetables_page,
+    save_active_timetable
+)
 from ttsched.bench import ABLATION_METHODS
 
 from ttsched.display import (
@@ -43,6 +59,8 @@ DATA = ROOT / "data"
 RESULTS = ROOT / "results"
 
 PLOTS = RESULTS / "plots"
+
+init_storage()
 
 
 METHOD_LABELS = {
@@ -230,7 +248,8 @@ def metric_cards(
 ):
 
     summary = timetable_summary(
-        inst, assignment, weights=weights
+        inst, assignment, weights=weights,
+        restrictions=stats.get("restrictions", [])
     )
 
     c1, c2, c3, c4 = st.columns(4)
@@ -488,14 +507,14 @@ def overview_page():
     c1, c2, c3, c4 = st.columns(4)
 
     c1.metric("Algorithms", 9)
-    c2.metric("Benchmark runs", 240)
+    c2.metric("T12 + T14 benchmark runs", 270)
     c3.metric("Datasets evaluated", 6)
-    c4.metric("Performance graphs", 10)
+    c4.metric("Performance graphs", 14)
 
     st.subheader("Real timetable optimization")
 
     st.caption(
-        "Results from the T12 benchmark experiment."
+        "Recorded T12 and T14 benchmark results (separate experiments)."
     )
 
     comparison = pd.DataFrame({
@@ -504,14 +523,16 @@ def overview_page():
             "Baseline CSP",
             "Improved CSP",
             "GA mean",
-            "GA best"
+            "GA best",
+            "Hybrid mean"
         ],
         "Soft penalty": [
             27,
             105,
             109,
             10.8,
-            10
+            10,
+            0.4
         ]
     })
 
@@ -526,13 +547,13 @@ def overview_page():
     with right:
 
         st.metric(
-            "Mean penalty reduction",
-            "60%"
+            "Hybrid mean penalty reduction",
+            "98.52%"
         )
 
         st.metric(
-            "Best penalty reduction",
-            "63.0%"
+            "GA mean penalty reduction",
+            "60%"
         )
 
         st.caption(
@@ -575,7 +596,7 @@ def overview_page():
 
     st.info(
         "Hybrid optimization is available. "
-        "Timetable repair is the next development phase."
+        "Timetable repair is also available."
     )
 
 
@@ -796,6 +817,38 @@ def generator_page():
             "evolutionary optimization."
         )
 
+    st.subheader("Timetable identification")
+
+    default_name = "University Timetable"
+
+    if source == "Real SEECS timetable":
+
+        default_name = "SEECS Fall 2026"
+
+    elif source == "Active custom dataset":
+
+        custom = st.session_state.get("custom_dataset")
+
+        if custom:
+
+            default_name = custom["name"]
+
+    else:
+
+        default_name = f"Synthetic Timetable - {size} Sessions"
+
+    timetable_name = st.text_input(
+        "Timetable name",
+        value=default_name,
+        max_chars=150,
+        key=f"timetable_name_{source}"
+    )
+
+    auto_save = st.checkbox(
+        "Automatically save valid generated timetables",
+        value=True
+    )
+
     c1, c2 = st.columns(2)
 
     generate = c1.button(
@@ -813,9 +866,13 @@ def generator_page():
 
     if generate:
 
-        st.session_state.pop("result", None)
-
         try:
+
+            if not timetable_name.strip():
+
+                raise ValueError(
+                    "Enter a timetable name."
+                )
 
             if source == "Real SEECS timetable":
 
@@ -902,6 +959,36 @@ def generator_page():
 
                 st.session_state["result"]["dataset_source"] = source
 
+                st.session_state["result"]["timetable_name"] = (
+                    timetable_name.strip()
+                )
+
+                active_result = st.session_state["result"]
+
+                if auto_save and evaluate_result(active_result)["valid"]:
+
+                    try:
+
+                        timetable_id = save_timetable(
+                            timetable_name,
+                            active_result
+                        )
+
+                        st.session_state["result"] = load_timetable(
+                            timetable_id
+                        )
+
+                        st.success(
+                            "Timetable permanently saved."
+                        )
+
+                    except Exception as storage_error:
+
+                        st.warning(
+                            f"Timetable generated but automatic saving "
+                            f"failed: {storage_error}"
+                        )
+
         except Exception as error:
 
             st.error(
@@ -924,6 +1011,10 @@ def generator_page():
         f"Generated using: {result['method']}"
     )
 
+    st.markdown(
+        f"**Timetable:** {result.get('timetable_name', inst.name)}"
+    )
+
     metric_cards(
         inst,
         assignment,
@@ -935,6 +1026,10 @@ def generator_page():
         inst,
         assignment
     )
+
+    st.divider()
+
+    save_active_timetable()
 
 
 def analysis_page():
@@ -1030,7 +1125,7 @@ def analysis_page():
 
     if (
         not inst.synthetic
-        and result.get("dataset_source") != "Active custom dataset"
+        and inst == load_instance(DATA / "real_instance.json")
         and summary["valid"]
     ):
 
@@ -1080,7 +1175,10 @@ def analysis_page():
                     f"{improvement:.1f}%"
                 )
 
-    if stats.get("initial_soft_penalty") is not None:
+    if (
+        stats.get("initial_soft_penalty") is not None
+        and "csp_time_s" in stats
+    ):
 
         st.subheader("Hybrid optimization performance")
 
@@ -1119,6 +1217,51 @@ def analysis_page():
                 "Optimization budget exhausted. "
                 "The best feasible timetable has been retained."
             )
+
+    if "restrictions" in stats:
+
+        st.subheader("Timetable repair performance")
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Changed sessions",
+            stats["changed_count"]
+        )
+
+        c2.metric(
+            "Unchanged sessions",
+            stats["unchanged_count"]
+        )
+
+        c3.metric(
+            "Active restrictions",
+            len(stats["restrictions"])
+        )
+
+        violations = repair_violations(
+            inst,
+            assignment,
+            stats["restrictions"]
+        )
+
+        if violations:
+
+            st.error(
+                "Repair restrictions are not satisfied."
+            )
+
+            st.write(violations)
+
+        else:
+
+            st.success(
+                "All active repair restrictions satisfied."
+            )
+
+        with st.expander("Active repair restrictions"):
+
+            st.json(stats["restrictions"])
 
     st.subheader("Algorithm statistics")
 
@@ -1323,7 +1466,8 @@ def export_page():
     weights = result.get("weights")
 
     summary = timetable_summary(
-        inst, assignment, weights=weights
+        inst, assignment, weights=weights,
+        restrictions=stats.get("restrictions", [])
     )
 
     if not summary["valid"]:
@@ -1333,9 +1477,29 @@ def export_page():
             "Exports are provided for diagnostic use."
         )
 
+    restrictions = stats.get("restrictions", [])
+
+    additional_violations = repair_violations(
+        inst,
+        assignment,
+        restrictions
+    )
+
+    export_valid = (
+        summary["valid"]
+        and not additional_violations
+    )
+
+    if additional_violations:
+
+        st.warning(
+            "The timetable violates active restrictions. "
+            "Export is for diagnostic use only."
+        )
+
     prefix = (
         "timetable"
-        if summary["valid"]
+        if export_valid
         else "invalid_timetable"
     )
 
@@ -1406,6 +1570,9 @@ def export_page():
     )
 
 
+authenticated_user = require_login()
+
+
 with st.sidebar:
 
     st.title("SchedAI")
@@ -1423,6 +1590,8 @@ with st.sidebar:
             "Dataset Studio",
             "Timetable Generator",
             "Timetable Analysis",
+            "Timetable Repair",
+            "Saved Timetables",
             "Benchmark Laboratory",
             "Export Centre"
         ]
@@ -1457,11 +1626,16 @@ with st.sidebar:
         )
 
 
+    account_sidebar(authenticated_user)
+
+
 PAGES = {
     "Overview": overview_page,
     "Dataset Studio": dataset_page,
     "Timetable Generator": generator_page,
     "Timetable Analysis": analysis_page,
+    "Timetable Repair": repair_page,
+    "Saved Timetables": saved_timetables_page,
     "Benchmark Laboratory": benchmark_page,
     "Export Centre": export_page
 }

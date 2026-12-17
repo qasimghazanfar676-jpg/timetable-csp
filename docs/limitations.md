@@ -29,3 +29,20 @@ Source: `[Fall 2026] [UG Time Table w.e.f 07 Sep 2026].xlsx`, worksheet `2K23-EE
   not improve execution time on easy instances.
 - Peak domain entries measure logical domain storage, not
   total physical memory consumption.
+
+## Repair and private timetable library
+
+- Repair prioritizes preservation over global soft-penalty minimization and may
+  stop after a local solution even if a better extended solution exists.
+- Repair handles specified instructor/room closures and explicit rescheduling
+  requests; availability constraints must match the modelled periods.
+- The comparison is on ten disruptions of one real timetable, not a general
+  performance guarantee. Fresh CSP solves feasibility, whereas repair optimizes
+  preservation; these objectives differ.
+- The local account library uses a SQLite database on one host. Legacy ownerless
+  records remain hidden rather than being claimed automatically. Backups are
+  portable data, not encrypted files; the recipient of a backup can import it.
+- This local academic application is not a production multi-tenant service:
+  no centralized identity provider, persistent rate-limiting infrastructure,
+  password-recovery system or database encryption is provided. Use only demo
+  accounts/passwords and keep the local database out of Git.
